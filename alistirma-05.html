@@ -11,8 +11,11 @@ body{font-family:Georgia,'Segoe UI',serif;background:linear-gradient(180deg,#FDF
 #hd .r2{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
 .tab{flex:1;padding:9px 0;font:700 14px Georgia,serif;border:2px solid #cfcab5;background:#fff;border-radius:12px;color:#333;cursor:pointer}
 .tab.on{background:#1E6B3A;border-color:#1E6B3A;color:#fff}
-#trt{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;user-select:none;margin-left:4px}
-#trt input{width:20px;height:20px}
+#hd .r3{display:flex;align-items:center;gap:6px;max-width:680px;margin:7px auto 0;font-size:13px}
+#hd .r3 b{white-space:nowrap}
+.sg{flex:1;display:flex;gap:6px}
+.sg button{flex:1;padding:7px 4px;font:700 13px Georgia,serif;border:2px solid #cfcab5;background:#fff;border-radius:10px;color:#333;cursor:pointer}
+.sg button.on{background:#E08A00;border-color:#E08A00;color:#fff}
 main{max-width:680px;margin:0 auto;padding:10px 12px}
 .sec{background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.1);padding:14px 14px 16px;margin:14px 0}
 .sec h2{font-size:18px;margin-bottom:4px}.sec h2 small{display:block;font-size:13px;font-weight:400;color:#6b6752;margin-top:2px}
@@ -27,7 +30,8 @@ main{max-width:680px;margin:0 auto;padding:10px 12px}
 .bl.ok{border-color:#1E6B3A;background:#E3F2E8;color:#14532d}
 .bl.no{border-color:#B3261E;background:#FBE4E2;color:#8c1d18}
 .trl{display:none;font-size:14.5px;color:#5b5a50;font-style:italic;line-height:1.4;margin-top:2px}
-body.tron .it.done .trl{display:block}
+body.trpre .trl{display:block}
+body.trpost .it.done .trl{display:block}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .op{padding:10px 6px;border:2px solid #d7d3c0;background:#fff;border-radius:12px;font:700 15.5px Georgia,serif;color:#222;cursor:pointer}
 .op:active{background:#efece0}
@@ -45,8 +49,8 @@ body.tron .it.done .trl{display:block}
 .note{font-size:13px;color:#6b6752;text-align:center;margin:6px 0 0}
 </style></head><body>
 <div id="hd"><div class="r1"><a href="index.html">☰ Üniteler</a><h1>Ünite 5 · Alıştırmalar</h1><a href="unite-05.html">🔊 Kartlar</a></div>
-<div class="r2"><button class="tab on" data-p="0">Bölüm 1</button><button class="tab" data-p="1">Bölüm 2</button><button class="tab" data-p="2">Bölüm 3</button>
-<label id="trt"><input type="checkbox" id="tr">Türkçesini göster</label></div></div>
+<div class="r2"><button class="tab on" data-p="0">Bölüm 1</button><button class="tab" data-p="1">Bölüm 2</button><button class="tab" data-p="2">Bölüm 3</button></div>
+<div class="r3"><b>🇹🇷 Türkçesini göster:</b><div class="sg" id="sg"><button data-m="pre">Çözmeden önce</button><button data-m="post">Çözdükten sonra</button></div></div></div>
 <main id="body"></main>
 <div id="pick"><div class="pt"><b id="pw">Kelime seç</b><button class="x" id="px" aria-label="Kapat">✕</button></div><div class="cs" id="pc"></div></div>
 <script>
@@ -145,12 +149,16 @@ function showPart(p){
   var b=$('body');b.innerHTML='';
   D.parts[p].gaps.forEach(function(g,gi){b.appendChild(buildGap(gi,g))});
   b.appendChild(buildMcq(D.parts[p].mcq));
-  b.appendChild(el('p','note','Türkçe çeviriler, cümleyi cevapladıktan sonra görünür.'));
+  b.appendChild(el('p','note','Türkçe çeviri için yukarıdan “Çözmeden önce” ya da “Çözdükten sonra” seç. Aynı düğmeye tekrar dokunursan kapanır.'));
   window.scrollTo(0,0);
 }
 [].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){showPart(+t.getAttribute('data-p'))}});
-$('tr').onchange=function(){document.body.classList.toggle('tron',$('tr').checked);try{localStorage.setItem('trOn',$('tr').checked?'1':'0')}catch(e){}};
-try{if(localStorage.getItem('trOn')==='1'){$('tr').checked=true;document.body.classList.add('tron')}}catch(e){}
+var trMode='';
+function setTr(m){trMode=m;document.body.classList.toggle('trpre',m==='pre');document.body.classList.toggle('trpost',m==='post');
+[].forEach.call(document.querySelectorAll('#sg button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});
+try{localStorage.setItem('trMode',m)}catch(e){}}
+[].forEach.call(document.querySelectorAll('#sg button'),function(b){b.onclick=function(){setTr(trMode===b.getAttribute('data-m')?'':b.getAttribute('data-m'))}});
+try{var tm=localStorage.getItem('trMode');if(tm===null&&localStorage.getItem('trOn')==='1')tm='post';setTr(tm==='pre'||tm==='post'?tm:'')}catch(e){setTr('')}
 var hp=(location.hash.match(/b=(\d)/)||[])[1];showPart(hp?Math.min(2,+hp-1):0);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
