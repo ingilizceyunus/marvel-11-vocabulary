@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MARVEL 11 · Ünite 6 · Alıştırmalar</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1E6B3A"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Georgia,'Segoe UI',serif;background:linear-gradient(180deg,#FDFBF2,#E9E6D8);color:#1c1c1a;min-height:100vh;padding-bottom:90px}
+#hd{position:sticky;top:0;z-index:5;background:rgba(253,251,242,.97);border-bottom:1px solid #d9d5c2;padding:8px 12px 8px}
+#hd .r1{display:flex;align-items:center;gap:10px;max-width:680px;margin:0 auto}
+#hd a{color:#1E6B3A;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+#hd h1{flex:1;font-size:17px;text-align:center}
+#hd .r2{display:flex;align-items:center;gap:8px;max-width:680px;margin:8px auto 0}
+.tab{flex:1;padding:9px 0;font:700 14px Georgia,serif;border:2px solid #cfcab5;background:#fff;border-radius:12px;color:#333;cursor:pointer}
+.tab.on{background:#1E6B3A;border-color:#1E6B3A;color:#fff}
+#trt{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;user-select:none;margin-left:4px}
+#trt input{width:20px;height:20px}
+main{max-width:680px;margin:0 auto;padding:10px 12px}
+.sec{background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.1);padding:14px 14px 16px;margin:14px 0}
+.sec h2{font-size:18px;margin-bottom:4px}.sec h2 small{display:block;font-size:13px;font-weight:400;color:#6b6752;margin-top:2px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;background:#F1F6EE;border:1px solid #cfe0c8;border-radius:12px;padding:9px;margin:10px 0}
+.w{padding:4px 10px;border-radius:10px;background:#fff;border:1px solid #bcd3b2;font-size:15px;font-weight:700;color:#1E6B3A}
+.w.used{opacity:.35;text-decoration:line-through}
+.it{padding:9px 2px;border-bottom:1px dashed #e3dfcd;font-size:17px;line-height:1.75}
+.it:last-child{border-bottom:0}
+.it .n{color:#8a866f;font-size:14px;margin-right:2px}
+.bl{display:inline-block;min-width:92px;margin:0 3px;padding:1px 8px;border:0;border-bottom:3px solid #8a866f;background:#f6f3e6;border-radius:6px 6px 0 0;font:700 16px Georgia,serif;color:#1c1c1a;vertical-align:baseline;cursor:pointer}
+.bl.sel{border-color:#E08A00;background:#FFF1D6}
+.bl.ok{border-color:#1E6B3A;background:#E3F2E8;color:#14532d}
+.bl.no{border-color:#B3261E;background:#FBE4E2;color:#8c1d18}
+.trl{display:none;font-size:14.5px;color:#5b5a50;font-style:italic;line-height:1.4;margin-top:2px}
+body.tron .it.done .trl{display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.op{padding:10px 6px;border:2px solid #d7d3c0;background:#fff;border-radius:12px;font:700 15.5px Georgia,serif;color:#222;cursor:pointer}
+.op:active{background:#efece0}
+.op.ok{background:#E3F2E8;border-color:#1E6B3A;color:#14532d}
+.op.no{background:#FBE4E2;border-color:#B3261E;color:#8c1d18}
+.op[disabled]{cursor:default}
+.score{margin-top:10px;font-weight:700;color:#1E6B3A;font-size:15px}
+.btn{font:700 14px Georgia,serif;padding:9px 16px;border-radius:12px;border:2px solid #d7d3c0;background:#fff;cursor:pointer;margin-top:8px}
+#pick{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:3px solid #E08A00;box-shadow:0 -6px 22px rgba(0,0,0,.22);padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:none;max-height:42vh;overflow:auto;border-radius:18px 18px 0 0}
+#pick .pt{display:flex;align-items:center;margin-bottom:8px;font-size:14px;color:#555}
+#pick .pt b{flex:1}#pick .x{border:0;background:#eee;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer}
+#pick .cs{display:flex;flex-wrap:wrap;gap:8px}
+.ch{padding:9px 14px;border-radius:12px;border:2px solid #1E6B3A;background:#F1F6EE;font:700 16px Georgia,serif;color:#14532d;cursor:pointer}
+.ch:active{background:#cfe6c4}
+.note{font-size:13px;color:#6b6752;text-align:center;margin:6px 0 0}
+</style></head><body>
+<div id="hd"><div class="r1"><a href="index.html">☰ Üniteler</a><h1>Ünite 6 · Alıştırmalar</h1><a href="unite-06.html">🔊 Kartlar</a></div>
+<div class="r2"><button class="tab on" data-p="0">Bölüm 1</button><button class="tab" data-p="1">Bölüm 2</button><button class="tab" data-p="2">Bölüm 3</button>
+<label id="trt"><input type="checkbox" id="tr">Türkçesini göster</label></div></div>
+<main id="body"></main>
+<div id="pick"><div class="pt"><b id="pw">Kelime seç</b><button class="x" id="px" aria-label="Kapat">✕</button></div><div class="cs" id="pc"></div></div>
+<script>
+var D={"parts": [{"gaps": [{"words": ["annually", "administer", "beverage", "agreeable", "amusement", "altogether", "bring", "additional", "actual", "appear", "artery", "behave", "adverse"], "items": [{"s": "The ____ reason for the delay was a broken engine.", "a": "actual", "t": "Gecikmenin asıl nedeni bozuk bir motordu."}, {"s": "We need an ____ chair for the guest.", "a": "additional", "t": "Konuk için ek bir sandalyeye ihtiyacımız var."}, {"s": "Only a doctor can ____ this treatment.", "a": "administer", "t": "Bu tedaviyi yalnızca bir doktor uygulayabilir."}, {"s": "Medicines can have ____ effects on some people.", "a": "adverse", "t": "İlaçlar bazı insanlarda olumsuz etkiler yapabilir."}, {"s": "The hotel manager was a very ____ man.", "a": "agreeable", "t": "Otel müdürü çok hoş bir adamdı."}, {"s": "The two designs are ____ different.", "a": "altogether", "t": "İki tasarım tamamen birbirinden farklı."}, {"s": "The magician's tricks were a source of great ____.", "a": "amusement", "t": "Sihirbazın numaraları büyük bir eğlence kaynağıydı."}, {"s": "The club holds its meeting ____ in May.", "a": "annually", "t": "Kulüp toplantısını her yıl mayıs ayında yapar."}, {"s": "A rainbow will ____ after the storm.", "a": "appear", "t": "Fırtınadan sonra bir gökkuşağı belirecek."}, {"s": "The doctor found a blocked ____ in his leg.", "a": "artery", "t": "Doktor bacağında tıkalı bir atardamar buldu."}, {"s": "Please ____ yourselves in the library.", "a": "behave", "t": "Lütfen kütüphanede uslu durun."}, {"s": "A cold ____ is served after the meal.", "a": "beverage", "t": "Yemekten sonra soğuk bir içecek servis edilir."}, {"s": "Please ____ a pen and paper to the lesson.", "a": "bring", "t": "Lütfen derse bir kalem ve kâğıt getir."}]}, {"words": ["burst", "casualty", "compare", "consecutive", "captivity", "contain", "deceive", "demonstrate", "costly", "damage", "convenient", "conspiracy"], "items": [{"s": "The tyre will ____ if you drive over that glass.", "a": "burst", "t": "O camın üzerinden geçersen lastik patlar."}, {"s": "Wild birds often die in ____.", "a": "captivity", "t": "Yabani kuşlar çoğu zaman esaret altında ölür."}, {"s": "The hospital treated every ____ of the crash.", "a": "casualty", "t": "Hastane kazadaki her yaralıyı tedavi etti."}, {"s": "Do not ____ yourself with your classmates.", "a": "compare", "t": "Kendini sınıf arkadaşlarınla karşılaştırma."}, {"s": "She won three ____ games in a row.", "a": "consecutive", "t": "Üst üste üç maç kazandı."}, {"s": "The film is about a ____ against the king.", "a": "conspiracy", "t": "Film, krala karşı bir komplo hakkında."}, {"s": "This box can ____ up to ten kilos.", "a": "contain", "t": "Bu kutu on kiloya kadar taşıyabilir."}, {"s": "Nine o'clock is a ____ time for most of us.", "a": "convenient", "t": "Saat dokuz çoğumuz için uygun bir zaman."}, {"s": "Ignoring the problem could be a ____ choice.", "a": "costly", "t": "Sorunu görmezden gelmek pahalıya patlayan bir seçim olabilir."}, {"s": "Smoke can ____ the paintings in the museum.", "a": "damage", "t": "Duman müzedeki tablolara zarar verebilir."}, {"s": "Never try to ____ your friends.", "a": "deceive", "t": "Arkadaşlarını asla kandırmaya çalışma."}, {"s": "I will ____ how to use the machine.", "a": "demonstrate", "t": "Makinenin nasıl kullanılacağını göstereceğim."}]}], "mcq": [{"s": "We found an ____ payment of ten lira on the bill.", "o": ["actual", "agreeable", "adverse", "additional"], "a": "additional", "t": "Faturada on liralık ek bir ödeme bulduk."}, {"s": "The nurse will ____ the injection at noon.", "o": ["compare", "administer", "demonstrate", "deceive"], "a": "administer", "t": "Hemşire iğneyi öğlen yapacak."}, {"s": "The plan was cancelled ____ after the accident.", "o": ["costly", "altogether", "consecutive", "annually"], "a": "altogether", "t": "Kazadan sonra plan tamamen iptal edildi."}, {"s": "The festival takes place ____ in June.", "o": ["annually", "altogether", "costly", "actually"], "a": "annually", "t": "Festival her yıl haziranda yapılır."}, {"s": "A clear sky helped the stars ____.", "o": ["contain", "burst", "deceive", "appear"], "a": "appear", "t": "Açık bir gökyüzü yıldızların görünmesine yardımcı oldu."}, {"s": "He asked the waiter for a hot ____.", "o": ["beverage", "casualty", "captivity", "artery"], "a": "beverage", "t": "Garsondan sıcak bir içecek istedi."}, {"s": "Please ____ me the file as soon as you can.", "o": ["damage", "burst", "bring", "compare"], "a": "bring", "t": "Lütfen dosyayı en kısa zamanda bana getir."}, {"s": "The lion had lived in ____ since it was a cub.", "o": ["captivity", "conspiracy", "beverage", "amusement"], "a": "captivity", "t": "Aslan yavruyken beri esaret altında yaşıyordu."}, {"s": "The hospital has not reported a single ____.", "o": ["beverage", "conspiracy", "casualty", "artery"], "a": "casualty", "t": "Hastane tek bir yaralı bile bildirmedi."}, {"s": "It is useful to ____ prices before buying.", "o": ["appear", "compare", "bring", "behave"], "a": "compare", "t": "Almadan önce fiyatları karşılaştırmak yararlıdır."}, {"s": "This milk does not ____ any added sugar.", "o": ["demonstrate", "contain", "deceive", "burst"], "a": "contain", "t": "Bu süt hiç ilave şeker içermiyor."}, {"s": "The shop is ____ for those who live nearby.", "o": ["adverse", "costly", "convenient", "actual"], "a": "convenient", "t": "Dükkân yakınlarda oturanlar için elverişli."}, {"s": "The experiment will ____ the law of gravity.", "o": ["damage", "deceive", "behave", "demonstrate"], "a": "demonstrate", "t": "Deney yer çekimi yasasını gösterecek."}]}, {"gaps": [{"words": ["dignity", "fee", "devise", "garbage", "duty", "extensive", "familiar", "evidence", "effect", "expenditure", "encouragement", "doubt", "enthusiastic"], "items": [{"s": "Scientists will ____ a new test for the virus.", "a": "devise", "t": "Bilim insanları virüs için yeni bir test geliştirecek."}, {"s": "Even in prison he never lost his ____.", "a": "dignity", "t": "Hapishanede bile onurunu hiç kaybetmedi."}, {"s": "I have no ____ that she will pass the exam.", "a": "doubt", "t": "Sınavı geçeceğinden hiç şüphem yok."}, {"s": "A soldier's first ____ is to protect his country.", "a": "duty", "t": "Bir askerin ilk görevi ülkesini korumaktır."}, {"s": "Lack of sleep has a bad ____ on your memory.", "a": "effect", "t": "Uykusuzluğun hafızan üzerinde kötü bir etkisi var."}, {"s": "The young players need a lot of ____.", "a": "encouragement", "t": "Genç oyuncuların çok fazla teşvike ihtiyacı var."}, {"s": "The audience was very ____ about the new play.", "a": "enthusiastic", "t": "Seyirci yeni oyun konusunda çok hevesliydi."}, {"s": "There is no ____ against the accused man.", "a": "evidence", "t": "Sanık adama karşı hiçbir kanıt yok."}, {"s": "The company cut its ____ on advertising.", "a": "expenditure", "t": "Şirket reklam harcamalarını kıstı."}, {"s": "The storm caused ____ damage to the crops.", "a": "extensive", "t": "Fırtına mahsullere geniş çaplı zarar verdi."}, {"s": "Her face looks ____, but I do not know her name.", "a": "familiar", "t": "Yüzü tanıdık geliyor ama adını bilmiyorum."}, {"s": "Pay the registration ____ at the front desk.", "a": "fee", "t": "Kayıt ücretini ön bürodan öde."}, {"s": "Put the ____ in the bin outside.", "a": "garbage", "t": "Çöpü dışarıdaki kutuya koy."}]}, {"words": ["loyal", "gift", "inappropriate", "harvest", "hereditary", "inspection", "necessity", "imitation", "mount", "manuscript", "interior", "increase"], "items": [{"s": "She gave her mother a silver ring as a ____.", "a": "gift", "t": "Annesine hediye olarak gümüş bir yüzük verdi."}, {"s": "Farmers worked day and night during the ____.", "a": "harvest", "t": "Çiftçiler hasat sırasında gece gündüz çalıştı."}, {"s": "Blue eyes are a ____ feature in their family.", "a": "hereditary", "t": "Mavi gözler onların ailesinde kalıtsal bir özelliktir."}, {"s": "The painting turned out to be a cheap ____.", "a": "imitation", "t": "Tablonun ucuz bir taklit olduğu ortaya çıktı."}, {"s": "Such language is ____ at a funeral.", "a": "inappropriate", "t": "Cenazede böyle bir dil uygunsuzdur."}, {"s": "Exercise can ____ your energy levels.", "a": "increase", "t": "Egzersiz enerji düzeyini artırabilir."}, {"s": "The health ____ found problems in the kitchen.", "a": "inspection", "t": "Sağlık denetimi mutfakta sorunlar buldu."}, {"s": "The ____ of the car is made of leather.", "a": "interior", "t": "Arabanın iç kısmı deriden yapılmış."}, {"s": "The dog stayed ____ to its owner for years.", "a": "loyal", "t": "Köpek yıllarca sahibine sadık kaldı."}, {"s": "The writer sent his ____ to the publisher.", "a": "manuscript", "t": "Yazar el yazmasını yayıncıya gönderdi."}, {"s": "Prices began to ____ after the storm.", "a": "mount", "t": "Fırtınadan sonra fiyatlar yükselmeye başladı."}, {"s": "For many people, a phone is a ____ today.", "a": "necessity", "t": "Birçok insan için telefon bugün bir zorunluluk."}]}], "mcq": [{"s": "Her ____ in front of the judge impressed everyone.", "o": ["garbage", "dignity", "fee", "harvest"], "a": "dignity", "t": "Yargıcın önündeki onurlu duruşu herkesi etkiledi."}, {"s": "There is some ____ about the results of the test.", "o": ["manuscript", "interior", "gift", "doubt"], "a": "doubt", "t": "Test sonuçları konusunda biraz şüphe var."}, {"s": "Staying up late has an ____ on your mood.", "o": ["effect", "duty", "fee", "harvest"], "a": "effect", "t": "Geç saatlere kadar uyanık kalmanın ruh hâline etkisi vardır."}, {"s": "The new student was very ____ and asked many questions.", "o": ["hereditary", "familiar", "enthusiastic", "inappropriate"], "a": "enthusiastic", "t": "Yeni öğrenci çok hevesliydi ve birçok soru sordu."}, {"s": "Detectives look for ____ at the scene of the crime.", "o": ["evidence", "garbage", "imitation", "necessity"], "a": "evidence", "t": "Dedektifler suç mahallinde kanıt arar."}, {"s": "The government's ____ on roads doubled this year.", "o": ["interior", "inspection", "encouragement", "expenditure"], "a": "expenditure", "t": "Hükûmetin yollara yaptığı harcama bu yıl ikiye katlandı."}, {"s": "The song sounded ____, as if I had heard it before.", "o": ["loyal", "extensive", "familiar", "costly"], "a": "familiar", "t": "Şarkı, daha önce duymuşum gibi tanıdık geldi."}, {"s": "The museum charges a small entrance ____.", "o": ["doubt", "fee", "gift", "duty"], "a": "fee", "t": "Müze küçük bir giriş ücreti alıyor."}, {"s": "The ____ of apples begins in September.", "o": ["imitation", "inspection", "harvest", "dignity"], "a": "harvest", "t": "Elma hasadı eylülde başlar."}, {"s": "Colour blindness can be ____ in some families.", "o": ["enthusiastic", "familiar", "extensive", "hereditary"], "a": "hereditary", "t": "Renk körlüğü bazı ailelerde kalıtsal olabilir."}, {"s": "Jeans are ____ for a formal interview.", "o": ["familiar", "extensive", "loyal", "inappropriate"], "a": "inappropriate", "t": "Kot pantolon resmî bir mülakat için uygun değildir."}, {"s": "A ____ customer shops in the same store for years.", "o": ["loyal", "inappropriate", "familiar", "hereditary"], "a": "loyal", "t": "Sadık bir müşteri yıllarca aynı mağazadan alışveriş yapar."}, {"s": "Drinking water is a basic ____ of life.", "o": ["fee", "necessity", "gift", "harvest"], "a": "necessity", "t": "İçme suyu hayatın temel bir gerekliliğidir."}]}, {"gaps": [{"words": ["permission", "possibility", "successive", "sacred", "pure", "reform", "private", "object", "quarrel", "protect", "record", "reasonable", "poem"], "items": [{"s": "Some parents ____ to the new school uniform.", "a": "object", "t": "Bazı veliler yeni okul üniformasına itiraz ediyor."}, {"s": "Visitors need written ____ to take photographs.", "a": "permission", "t": "Ziyaretçilerin fotoğraf çekmek için yazılı izne ihtiyacı var."}, {"s": "The students learned a famous ____ by heart.", "a": "poem", "t": "Öğrenciler ünlü bir şiiri ezbere öğrendi."}, {"s": "There is a strong ____ of rain this weekend.", "a": "possibility", "t": "Bu hafta sonu yağmur yağma ihtimali yüksek."}, {"s": "The beach in front of the villa is ____.", "a": "private", "t": "Villanın önündeki plaj özeldir."}, {"s": "Helmets ____ cyclists from head injuries.", "a": "protect", "t": "Kasklar bisikletlileri kafa yaralanmalarına karşı korur."}, {"s": "The ring is made of ____ gold.", "a": "pure", "t": "Yüzük saf altından yapılmış."}, {"s": "A silly ____ ended their long friendship.", "a": "quarrel", "t": "Saçma bir kavga uzun dostluklarına son verdi."}, {"s": "Ten lira for a coffee is not a ____ price.", "a": "reasonable", "t": "Bir kahve için on lira makul bir fiyat değil."}, {"s": "Please ____ your name and address in this book.", "a": "record", "t": "Lütfen adınızı ve adresinizi bu deftere kaydedin."}, {"s": "The new minister wants to ____ the tax system.", "a": "reform", "t": "Yeni bakan vergi sistemini ıslah etmek istiyor."}, {"s": "Pilgrims travel to the ____ city every year.", "a": "sacred", "t": "Hacılar her yıl kutsal şehre gider."}, {"s": "The king was followed by four ____ rulers.", "a": "successive", "t": "Kralın ardından dört ardıl hükümdar geldi."}]}, {"words": ["unaltered", "triumph", "uneasiness", "view", "verbal", "temperature", "trade", "territory", "will", "variation", "sufficient", "unpleasant"], "items": [{"s": "We have ____ time to reach the station.", "a": "sufficient", "t": "İstasyona yetişmek için yeterli zamanımız var."}, {"s": "The doctor measured the patient's ____.", "a": "temperature", "t": "Doktor hastanın ateşini ölçtü."}, {"s": "The army crossed into enemy ____ at dawn.", "a": "territory", "t": "Ordu şafakta düşman topraklarına girdi."}, {"s": "The two countries signed a ____ agreement.", "a": "trade", "t": "İki ülke bir ticaret anlaşması imzaladı."}, {"s": "Winning the cup was a ____ for the whole town.", "a": "triumph", "t": "Kupayı kazanmak bütün kasaba için büyük bir zaferdi."}, {"s": "The text was left ____ by the editor.", "a": "unaltered", "t": "Metin editör tarafından değiştirilmeden bırakıldı."}, {"s": "She could not hide her ____ before the interview.", "a": "uneasiness", "t": "Mülakattan önce huzursuzluğunu gizleyemedi."}, {"s": "The medicine has an ____ taste.", "a": "unpleasant", "t": "İlacın hoş olmayan bir tadı var."}, {"s": "The song is a ____ of an old folk tune.", "a": "variation", "t": "Şarkı, eski bir halk türküsünün farklı bir uyarlamasıdır."}, {"s": "He gave a ____ warning but did not write it down.", "a": "verbal", "t": "Sözlü bir uyarı yaptı ama bunu yazıya dökmedi."}, {"s": "From the top of the hill there is a wonderful ____.", "a": "view", "t": "Tepenin zirvesinden harika bir manzara var."}, {"s": "A strong ____ can help you finish difficult work.", "a": "will", "t": "Güçlü bir irade zor işleri bitirmene yardımcı olabilir."}]}], "mcq": [{"s": "Several neighbours ____ to the new road.", "o": ["record", "object", "protect", "reform"], "a": "object", "t": "Birkaç komşu yeni yola itiraz etti."}, {"s": "You need ____ from your parents to join the trip.", "o": ["variation", "temperature", "permission", "territory"], "a": "permission", "t": "Geziye katılmak için ailenden izin almalısın."}, {"s": "The lesson ended with a short ____.", "o": ["trade", "quarrel", "view", "poem"], "a": "poem", "t": "Ders kısa bir şiirle sona erdi."}, {"s": "There is a small ____ that the match will be cancelled.", "o": ["will", "poem", "triumph", "possibility"], "a": "possibility", "t": "Maçın iptal edilme ihtimali küçük."}, {"s": "Please respect my ____ life.", "o": ["private", "verbal", "sacred", "pure"], "a": "private", "t": "Lütfen özel hayatıma saygı gösterin."}, {"s": "A strong fence will ____ the garden from animals.", "o": ["protect", "object", "reform", "record"], "a": "protect", "t": "Sağlam bir çit bahçeyi hayvanlardan koruyacak."}, {"s": "The spring produces ____ water.", "o": ["verbal", "unpleasant", "private", "pure"], "a": "pure", "t": "Pınar saf su veriyor."}, {"s": "The neighbours had a loud ____ last night.", "o": ["poem", "quarrel", "variation", "triumph"], "a": "quarrel", "t": "Komşular dün gece yüksek sesli bir kavga etti."}, {"s": "The judge's decision seemed fair and ____.", "o": ["sacred", "reasonable", "unaltered", "successive"], "a": "reasonable", "t": "Yargıcın kararı adil ve makul görünüyordu."}, {"s": "The temple is a ____ site for millions of people.", "o": ["sacred", "reasonable", "sufficient", "private"], "a": "sacred", "t": "Tapınak milyonlarca insan için kutsal bir yerdir."}, {"s": "One loaf of bread is not ____ for the whole family.", "o": ["unpleasant", "successive", "sufficient", "verbal"], "a": "sufficient", "t": "Bir somun ekmek bütün aile için yeterli değil."}, {"s": "The country's economy depends on foreign ____.", "o": ["will", "poem", "trade", "quarrel"], "a": "trade", "t": "Ülkenin ekonomisi dış ticarete bağlıdır."}, {"s": "There was a feeling of ____ in the dark house.", "o": ["permission", "uneasiness", "triumph", "territory"], "a": "uneasiness", "t": "Karanlık evde bir huzursuzluk hissi vardı."}]}]};
+var $=function(i){return document.getElementById(i)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var pickCtx=null;
+function closePick(){$('pick').style.display='none';pickCtx=null}
+$('px').onclick=function(){closePick();if(pickCtx&&pickCtx.S){pickCtx.S.sel=null;pickCtx.render()}};
+function openPick(ctx){
+  pickCtx=ctx;var S=ctx.S,g=ctx.g;
+  if(S.sel===null){closePick();return}
+  $('pw').textContent=(S.sel+1)+'. cümle için kelime seç';
+  var box=$('pc');box.innerHTML='';
+  g.words.forEach(function(w){
+    if(S.val.indexOf(w)>=0)return;
+    var b=el('button','ch',esc(w));
+    b.onclick=function(){
+      S.val[S.sel]=w;var n=-1;
+      for(var k=1;k<=S.val.length;k++){var j=(S.sel+k)%S.val.length;if(S.val[j]===null){n=j;break}}
+      S.sel=n<0?null:n;ctx.render();
+      if(S.sel===null)closePick();else openPick(ctx);
+    };
+    box.appendChild(b);
+  });
+  $('pick').style.display='block';
+}
+function buildGap(gi,g){
+  var S={val:g.items.map(function(){return null}),sel:null};
+  var sec=el('section','sec');
+  sec.appendChild(el('h2','',(gi?'B':'A')+' · Boşluk doldurma<small>Boşluğa dokun, kutudaki doğru kelimeyi seç. Her kelime yalnızca bir kez kullanılır.</small>'));
+  var bank=el('div','bank'),list=el('div','list'),score=el('div','score'),rs=el('button','btn','↻ Yeniden başla');
+  sec.appendChild(bank);sec.appendChild(list);sec.appendChild(score);sec.appendChild(rs);
+  var ctx={S:S,g:g,render:render};
+  function render(){
+    bank.innerHTML='';g.words.forEach(function(w){bank.appendChild(el('span','w'+(S.val.indexOf(w)>=0?' used':''),esc(w)))});
+    list.innerHTML='';var ok=0,dn=0;
+    g.items.forEach(function(it,i){
+      var v=S.val[i];if(v!==null){dn++;if(v===it.a)ok++}
+      var row=el('div','it'+(v!==null?' done':''));
+      var p=it.s.split('____');
+      var b=el('button','bl'+(S.sel===i?' sel':'')+(v!==null?(v===it.a?' ok':' no'):''),v!==null?esc(v):'&nbsp;');
+      b.style.scrollMarginTop='150px';
+      b.onclick=function(){
+        if(S.val[i]!==null)S.val[i]=null;
+        S.sel=i;render();openPick(ctx);
+      };
+      row.appendChild(el('span','n',(i+1)+'.'));
+      row.appendChild(document.createTextNode(' '+p[0]));row.appendChild(b);row.appendChild(document.createTextNode(p[1]||''));
+      row.appendChild(el('div','trl','🇹🇷 '+esc(it.t)));
+      list.appendChild(row);
+    });
+    score.textContent='✓ '+ok+' / '+g.items.length+' doğru'+(ok===g.items.length?'  🎉 Tebrikler!':(dn===g.items.length?'  — kırmızıları dokunup düzelt':''));
+    if(S.sel!==null){var s=list.querySelector('.bl.sel');if(s)s.scrollIntoView({block:'start',behavior:'smooth'})}
+  }
+  rs.onclick=function(){S.val=S.val.map(function(){return null});S.sel=null;closePick();render()};
+  render();return sec;
+}
+function buildMcq(qs){
+  var S={ans:qs.map(function(){return null})};
+  var sec=el('section','sec');
+  sec.appendChild(el('h2','','C · Doğru kelimeyi seç<small>Cümleyi en iyi tamamlayan seçeneğe dokun.</small>'));
+  var list=el('div','list'),score=el('div','score'),rs=el('button','btn','↻ Yeniden başla');
+  sec.appendChild(list);sec.appendChild(score);sec.appendChild(rs);
+  function render(){
+    list.innerHTML='';var ok=0;
+    qs.forEach(function(q,i){
+      var a=S.ans[i];if(a!==null&&a===q.a)ok++;
+      var row=el('div','it'+(a!==null?' done':''));
+      var p=q.s.split('____');
+      row.appendChild(el('span','n',(i+1)+'.'));
+      row.appendChild(document.createTextNode(' '+p[0]));
+      row.appendChild(a!==null?el('b','',esc(q.a)):el('span','','_______'));
+      row.appendChild(document.createTextNode(p[1]||''));
+      var os=el('div','opts');
+      q.o.forEach(function(o){
+        var b=el('button','op'+(a!==null?(o===q.a?' ok':(o===a?' no':'')):''),esc(o));
+        if(a!==null)b.disabled=true;
+        b.onclick=function(){S.ans[i]=o;render()};
+        os.appendChild(b);
+      });
+      row.appendChild(os);row.appendChild(el('div','trl','🇹🇷 '+esc(q.t)));
+      list.appendChild(row);
+    });
+    var dn=S.ans.filter(function(x){return x!==null}).length;
+    score.textContent='✓ '+ok+' / '+qs.length+' doğru'+(dn===qs.length?(ok===qs.length?'  🎉 Tebrikler!':''):'');
+  }
+  rs.onclick=function(){S.ans=S.ans.map(function(){return null});render()};
+  render();return sec;
+}
+var cur=0;
+function showPart(p){
+  cur=p;closePick();
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){t.className='tab'+(+t.getAttribute('data-p')===p?' on':'')});
+  var b=$('body');b.innerHTML='';
+  D.parts[p].gaps.forEach(function(g,gi){b.appendChild(buildGap(gi,g))});
+  b.appendChild(buildMcq(D.parts[p].mcq));
+  b.appendChild(el('p','note','Türkçe çeviriler, cümleyi cevapladıktan sonra görünür.'));
+  window.scrollTo(0,0);
+}
+[].forEach.call(document.querySelectorAll('.tab'),function(t){t.onclick=function(){showPart(+t.getAttribute('data-p'))}});
+$('tr').onchange=function(){document.body.classList.toggle('tron',$('tr').checked);try{localStorage.setItem('trOn',$('tr').checked?'1':'0')}catch(e){}};
+try{if(localStorage.getItem('trOn')==='1'){$('tr').checked=true;document.body.classList.add('tron')}}catch(e){}
+var hp=(location.hash.match(/b=(\d)/)||[])[1];showPart(hp?Math.min(2,+hp-1):0);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
