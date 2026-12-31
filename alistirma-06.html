@@ -59,6 +59,7 @@ var $=function(i){return document.getElementById(i)};
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var pickCtx=null;
+function disp(it,v){var t=(v===it.a&&it.f)?it.f:v;if(it.s.indexOf('____')===0)t=t.charAt(0).toUpperCase()+t.slice(1);return t}
 function closePick(){$('pick').style.display='none';pickCtx=null}
 $('px').onclick=function(){closePick();if(pickCtx&&pickCtx.S){pickCtx.S.sel=null;pickCtx.render()}};
 function openPick(ctx){
@@ -93,7 +94,7 @@ function buildGap(gi,g){
       var v=S.val[i];if(v!==null){dn++;if(v===it.a)ok++}
       var row=el('div','it'+(v!==null?' done':''));
       var p=it.s.split('____');
-      var b=el('button','bl'+(S.sel===i?' sel':'')+(v!==null?(v===it.a?' ok':' no'):''),v!==null?esc(v):'&nbsp;');
+      var b=el('button','bl'+(S.sel===i?' sel':'')+(v!==null?(v===it.a?' ok':' no'):''),v!==null?esc(disp(it,v)):'&nbsp;');
       b.style.scrollMarginTop='150px';
       b.onclick=function(){
         if(S.val[i]!==null)S.val[i]=null;
